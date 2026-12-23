@@ -102,16 +102,8 @@ export function AboutView({ about, experiences = [] }: AboutViewProps) {
 
   const profileSpecs = [
     {
-      label: isEn ? 'Base' : 'Base',
+      label: 'Base',
       value: isEn ? 'Brazil' : 'Brasil',
-    },
-    {
-      label: isEn ? 'Experience' : 'Experiência',
-      value: isEn ? '7+ years' : '7+ anos',
-    },
-    {
-      label: isEn ? 'Focus' : 'Foco',
-      value: isEn ? 'Frontend, Mobile & AI' : 'Frontend, Mobile & IA',
     },
     {
       label: isEn ? 'Languages' : 'Idiomas',
@@ -119,66 +111,105 @@ export function AboutView({ about, experiences = [] }: AboutViewProps) {
     },
   ];
 
+  const hasPortrait = Boolean(about?.profilePicture?.url);
+
   return (
     <div className="space-y-16 md:space-y-20 w-full">
-      {/* 1. Header, Bio Narrative & Subtle Editorial Index */}
-      <section className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_200px] gap-10 lg:gap-14 items-start">
-        <div className="space-y-8 min-w-0">
-          <div className="space-y-2.5">
-            <h1 className="text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-foreground text-balance">
+      {/* 1. Header & Editorial Bio (Desktop: Option C · Mobile: Option A) */}
+      <section className="space-y-6 md:space-y-10">
+        {/* Header: Mobile integrates compact avatar beside title (Option A); Desktop spans clean full width (Option C) */}
+        <div className="flex items-center gap-4 md:block">
+          {hasPortrait && (
+            <div className="w-16 h-16 shrink-0 rounded-2xl overflow-hidden ring-1 ring-border/60 bg-muted/20 md:hidden">
+              <img
+                src={about!.profilePicture!.url}
+                alt="Alexander"
+                className="w-full h-full object-cover object-top"
+                loading="eager"
+                decoding="async"
+                fetchPriority="high"
+              />
+            </div>
+          )}
+
+          <div className="space-y-1 md:space-y-2.5 min-w-0">
+            <h1 className="text-2xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.03em] text-foreground text-balance leading-tight">
               {t.about.greeting}
             </h1>
-            <p className="text-base sm:text-xl text-muted-foreground font-normal leading-relaxed text-balance">
+            <p className="text-sm sm:text-lg md:text-xl text-muted-foreground font-normal leading-relaxed text-balance">
               {t.about.subtitle}
             </p>
           </div>
-
-          {/* Profile Narrative with Integrated Portrait */}
-          <div className="flex flex-col sm:flex-row items-start gap-6 sm:gap-8 pt-1">
-            {about?.profilePicture?.url && (
-              <div className="shrink-0">
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl overflow-hidden ring-1 ring-border/60 bg-muted/20">
-                  <img
-                    src={about.profilePicture.url}
-                    alt="Alexander"
-                    className="w-full h-full object-cover"
-                    loading="eager"
-                    decoding="async"
-                    fetchPriority="high"
-                  />
-                </div>
-              </div>
-            )}
-
-            {about?.introduction?.html ? (
-              <div
-                className="text-sm sm:text-[15px] text-muted-foreground/90 leading-relaxed flex-1 font-normal text-pretty prose prose-neutral dark:prose-invert max-w-none [&_p]:mb-4 [&_p:last-child]:mb-0 [&_a]:text-foreground [&_a]:font-medium [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-4 [&_a:hover]:decoration-foreground [&_a]:transition-colors"
-                dangerouslySetInnerHTML={{ __html: about.introduction.html }}
-              />
-            ) : (
-              <p className="text-sm sm:text-[15px] text-muted-foreground/90 leading-relaxed flex-1 font-normal text-pretty">
-                {t.about.defaultBio}
-              </p>
-            )}
-          </div>
         </div>
 
-        {/* Ultra-clean Editorial Index */}
-        <aside
+        {/* Mobile metadata strip (Option A) — also fallback on desktop when portrait is absent */}
+        <div
           aria-label={isEn ? 'Profile summary' : 'Resumo do perfil'}
-          className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-1 gap-x-6 gap-y-4 pt-6 border-t border-border/30 lg:pt-1 lg:border-t-0 lg:border-l lg:border-border/30 lg:pl-6 lg:sticky lg:top-24"
+          className={`flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-muted-foreground/75 pb-4 border-b border-border/35 ${
+            hasPortrait ? 'md:hidden' : ''
+          }`}
         >
-          {profileSpecs.map((spec) => (
-            <div key={spec.label} className="space-y-0.5">
-              <p className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground/60">
-                {spec.label}
-              </p>
-              <p className="text-xs sm:text-[13px] font-medium text-foreground/85 leading-snug">
-                {spec.value}
-              </p>
-            </div>
-          ))}
-        </aside>
+          <span>{isEn ? 'Brazil' : 'Brasil'}</span>
+          <span aria-hidden="true" className="text-muted-foreground/35">
+            ·
+          </span>
+          <span>{isEn ? '7+ years' : '7+ anos'}</span>
+          <span aria-hidden="true" className="text-muted-foreground/35">
+            ·
+          </span>
+          <span>PT / EN</span>
+        </div>
+
+        {/* Content: Desktop 2-column grid with left vertical portrait + specs (Option C) */}
+        <div
+          className={
+            hasPortrait
+              ? 'grid grid-cols-1 md:grid-cols-[208px_minmax(0,1fr)] lg:grid-cols-[224px_minmax(0,1fr)] gap-8 lg:gap-12 items-start'
+              : ''
+          }
+        >
+          {hasPortrait && (
+            <aside
+              aria-label={isEn ? 'Profile summary' : 'Resumo do perfil'}
+              className="hidden md:flex md:flex-col gap-4"
+            >
+              <div className="w-full aspect-[4/5] rounded-2xl overflow-hidden ring-1 ring-border/60 bg-muted/20">
+                <img
+                  src={about!.profilePicture!.url}
+                  alt="Alexander"
+                  className="w-full h-full object-cover object-top"
+                  loading="eager"
+                  decoding="async"
+                  fetchPriority="high"
+                />
+              </div>
+
+              <dl className="grid grid-cols-2 gap-x-5 gap-y-2 pt-3.5 border-t border-border/35">
+                {profileSpecs.map((spec) => (
+                  <div key={spec.label} className="space-y-0.5">
+                    <dt className="text-[11px] font-mono uppercase tracking-widest text-muted-foreground/60">
+                      {spec.label}
+                    </dt>
+                    <dd className="text-xs sm:text-[13px] font-medium text-foreground/85 leading-snug">
+                      {spec.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </aside>
+          )}
+
+          {about?.introduction?.html ? (
+            <div
+              className="text-sm sm:text-[15px] text-muted-foreground/90 leading-relaxed font-normal text-pretty max-w-[62ch] prose prose-neutral dark:prose-invert [&_p]:mb-4 [&_p:last-child]:mb-0 [&_a]:text-foreground [&_a]:font-medium [&_a]:underline [&_a]:decoration-border [&_a]:underline-offset-4 [&_a:hover]:decoration-foreground [&_a]:transition-colors"
+              dangerouslySetInnerHTML={{ __html: about.introduction.html }}
+            />
+          ) : (
+            <p className="text-sm sm:text-[15px] text-muted-foreground/90 leading-relaxed font-normal text-pretty max-w-[62ch]">
+              {t.about.defaultBio}
+            </p>
+          )}
+        </div>
       </section>
 
       {/* 2. Trajetória Profissional — Agrupada por Empresa com Progressão de Cargos */}
