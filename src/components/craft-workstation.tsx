@@ -27,8 +27,14 @@ export function CraftWorkstation({
   experiences,
 }: CraftWorkstationProps) {
   const [activeTab, setActiveTab] = React.useState<WorkstationTab>(initialTab);
+  const [instantTransition, setInstantTransition] = React.useState(false);
   const pathname = usePathname();
   const router = useRouter();
+  const pathnameRef = React.useRef(pathname);
+
+  React.useEffect(() => {
+    pathnameRef.current = pathname;
+  }, [pathname]);
 
   // Synchronize route if accessed via /about, /projects, /craft, or /
   React.useEffect(() => {
@@ -42,60 +48,75 @@ export function CraftWorkstation({
   }, [pathname]);
 
   // Handle Tab Switch & update URL without full reload
-  const handleSelectTab = (tab: WorkstationTab) => {
-    setActiveTab(tab);
-    const targetPath =
-      tab === 'projects' ? '/projects' : tab === 'about' ? '/about' : '/';
-    if (pathname !== targetPath) {
-      router.push(targetPath);
-    }
-  };
+  const handleSelectTab = React.useCallback(
+    (tab: WorkstationTab, { fromKeyboard = false } = {}) => {
+      setInstantTransition(fromKeyboard);
+      setActiveTab(tab);
+      const targetPath =
+        tab === 'projects' ? '/projects' : tab === 'about' ? '/about' : '/';
+      if (pathnameRef.current !== targetPath) {
+        router.push(targetPath);
+      }
+    },
+    [router],
+  );
 
-  // Keyboard Shortcuts (1 for home, 2 for projects, 3 for about)
+  // Keyboard Shortcuts (1 for home, 2 for about, 3 for projects)
   React.useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      // Ignore if typing inside input or textarea
+      if (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey) return;
+
+      // Ignore if typing inside input, textarea, or contentEditable
       if (
         e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement
+        e.target instanceof HTMLTextAreaElement ||
+        (e.target instanceof HTMLElement && e.target.isContentEditable)
       ) {
         return;
       }
 
       if (e.key === '1') {
         e.preventDefault();
-        handleSelectTab('home');
+        handleSelectTab('home', { fromKeyboard: true });
       } else if (e.key === '2') {
         e.preventDefault();
-        handleSelectTab('about');
+        handleSelectTab('about', { fromKeyboard: true });
       } else if (e.key === '3') {
         e.preventDefault();
-        handleSelectTab('projects');
+        handleSelectTab('projects', { fromKeyboard: true });
       }
     };
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, []);
+  }, [handleSelectTab]);
+
+  const enterTransition = instantTransition
+    ? { duration: 0 }
+    : { duration: 0.18, ease: [0.23, 1, 0.32, 1] as const };
+
+  const exitTransition = instantTransition
+    ? { duration: 0 }
+    : { duration: 0.11, ease: [0.23, 1, 0.32, 1] as const };
 
   return (
     <div className="flex-1 flex flex-col w-full">
       {/* Main Dynamic Viewport */}
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 w-full flex-1 flex flex-col">
-        <AnimatePresence mode="wait">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="max-w-5xl mx-auto px-4 sm:px-6 w-full flex-1 flex flex-col outline-hidden"
+      >
+        <AnimatePresence mode="wait" initial={false}>
           {activeTab === 'home' && (
             <motion.div
               key="home"
-              className="flex-1 flex flex-col justify-center py-2 sm:py-4"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{
-                duration: 0.2,
-                ease: [0.23, 1, 0.32, 1],
-              }}
+              className="flex-1 flex flex-col justify-center py-6 sm:py-10"
+              initial={instantTransition ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0, transition: enterTransition }}
+              exit={{ opacity: 0, y: -4, transition: exitTransition }}
             >
-              <CraftHomeView onNavigateTab={handleSelectTab} />
+              <CraftHomeView onNavigateTab={(tab) => handleSelectTab(tab)} />
             </motion.div>
           )}
 
@@ -103,13 +124,9 @@ export function CraftWorkstation({
             <motion.div
               key="projects"
               className="py-4 sm:py-8"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{
-                duration: 0.2,
-                ease: [0.23, 1, 0.32, 1],
-              }}
+              initial={instantTransition ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0, transition: enterTransition }}
+              exit={{ opacity: 0, y: -4, transition: exitTransition }}
             >
               <CraftProjectsList projects={projects} />
             </motion.div>
@@ -119,13 +136,9 @@ export function CraftWorkstation({
             <motion.div
               key="about"
               className="py-4 sm:py-8"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{
-                duration: 0.2,
-                ease: [0.23, 1, 0.32, 1],
-              }}
+              initial={instantTransition ? false : { opacity: 0, y: 6 }}
+              animate={{ opacity: 1, y: 0, transition: enterTransition }}
+              exit={{ opacity: 0, y: -4, transition: exitTransition }}
             >
               <CraftAboutView about={about} experiences={experiences} />
             </motion.div>
