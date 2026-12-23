@@ -30,13 +30,6 @@ export const metadata: Metadata = {
   creator: siteConfig.name,
   publisher: siteConfig.name,
   category: 'technology',
-  alternates: {
-    canonical: '/',
-    languages: {
-      'pt-BR': '/',
-      'en-US': '/',
-    },
-  },
   icons: {
     icon: [
       { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
@@ -48,6 +41,8 @@ export const metadata: Metadata = {
   manifest: '/manifest.webmanifest',
   openGraph: {
     type: 'profile',
+    firstName: 'Alexander',
+    username: siteConfig.username,
     locale: siteConfig.locale,
     alternateLocale: siteConfig.localeAlternate,
     url: siteConfig.url,
@@ -117,20 +112,25 @@ export default async function RootLayout({
       className={`${fontSans.variable} ${fontMono.variable} font-sans`}
     >
       <head>
-        <link rel="icon" href="/favicon.png" sizes="any" />
+        <link
+          rel="preconnect"
+          href="https://sa-east-1.graphassets.com"
+          crossOrigin="anonymous"
+        />
+        <link rel="dns-prefetch" href="https://sa-east-1.graphassets.com" />
         <link
           rel="alternate"
           type="text/plain"
           href="/llms.txt"
-          title="LLMs.txt"
+          title="LLMs.txt — AI & Search Summary"
         />
         <link
           rel="alternate"
           type="text/plain"
           href="/llms-full.txt"
-          title="LLMs-full.txt"
+          title="LLMs-full.txt — Complete AI Context"
         />
-        <JsonLd />
+        <JsonLd locale={locale} />
         <Analytics />
       </head>
       <body className="bg-background antialiased overflow-x-hidden min-h-[100dvh]">

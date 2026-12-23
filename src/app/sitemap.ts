@@ -9,16 +9,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
       path: '',
       priority: 1.0,
       changeFrequency: 'weekly' as const,
+      images: [siteConfig.ogImage],
     },
     {
       path: '/about',
-      priority: 0.8,
+      priority: 0.85,
       changeFrequency: 'monthly' as const,
+      images: [siteConfig.aboutOgImage],
     },
     {
       path: '/projects',
       priority: 0.9,
       changeFrequency: 'weekly' as const,
+      images: [siteConfig.projectsOgImage],
     },
   ];
 
@@ -27,11 +30,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified,
     changeFrequency: route.changeFrequency,
     priority: route.priority,
-    alternates: {
-      languages: {
-        'pt-BR': `${siteConfig.url}${route.path}`,
-        'en-US': `${siteConfig.url}${route.path}`,
-      },
-    },
+    images: route.images,
   }));
 }
