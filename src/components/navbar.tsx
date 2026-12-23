@@ -7,9 +7,9 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
+import { useLanguage } from '@/context/language-context';
 import { LanguageToggle } from './language-toggle';
-import { ModeToggle } from './mode-toggle';
-import { useLanguage } from '@/context/language';
+import { ThemeToggle } from './theme-toggle';
 
 export function Navbar() {
   const pathname = usePathname();
@@ -98,7 +98,7 @@ export function Navbar() {
               aria-hidden="true"
               className="h-3.5 w-px bg-border/60 mx-0.5"
             />
-            <ModeToggle />
+            <ThemeToggle />
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@
 import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 
 export function LanguageToggle() {
   const { locale, toggleLocale, t } = useLanguage();

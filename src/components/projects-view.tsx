@@ -4,7 +4,7 @@ import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 import { Project } from '@/interfaces/project';
 import {
   ArrowUpRight01Icon,
@@ -18,11 +18,11 @@ import { HugeiconsIcon } from '@hugeicons/react';
 import { AnimatePresence, motion } from 'framer-motion';
 import Link from 'next/link';
 
-interface CraftProjectsListProps {
+interface ProjectsViewProps {
   projects: Project[];
 }
 
-export function CraftProjectsList({ projects }: CraftProjectsListProps) {
+export function ProjectsView({ projects }: ProjectsViewProps) {
   const { locale, t } = useLanguage();
   const [searchQuery, setSearchQuery] = React.useState('');
   const [expandedProjectId, setExpandedProjectId] = React.useState<

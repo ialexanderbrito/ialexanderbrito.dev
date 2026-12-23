@@ -1,9 +1,4 @@
-export interface AboutResponse {
-  about: About;
-}
-
 export interface About {
-  slug?: string;
   introduction: Introduction;
   profilePicture: ProfilePicture;
 }

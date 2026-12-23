@@ -3,10 +3,10 @@
  <b>Meu portfólio!</b>
 </h4>
 <p align="center">
-    <img alt="GitHub Language Count" src="https://img.shields.io/github/languages/count/ialexanderbrito/ialexanderbrito.github.io?style=flat-square" />
-  <img alt="GitHub Top Language" src="https://img.shields.io/github/languages/top/ialexanderbrito/ialexanderbrito.github.io?style=flat-square" />
-  <img alt="" src="https://img.shields.io/github/repo-size/ialexanderbrito/ialexanderbrito.github.io?style=flat-square" />
-  <img alt="GitHub Last Commit" src="https://img.shields.io/github/last-commit/ialexanderbrito/ialexanderbrito.github.io?style=flat-square" />
+  <img alt="GitHub Language Count" src="https://img.shields.io/github/languages/count/ialexanderbrito/ialexanderbrito.dev?style=flat-square" />
+  <img alt="GitHub Top Language" src="https://img.shields.io/github/languages/top/ialexanderbrito/ialexanderbrito.dev?style=flat-square" />
+  <img alt="GitHub Repo Size" src="https://img.shields.io/github/repo-size/ialexanderbrito/ialexanderbrito.dev?style=flat-square" />
+  <img alt="GitHub Last Commit" src="https://img.shields.io/github/last-commit/ialexanderbrito/ialexanderbrito.dev?style=flat-square" />
 </p>
 
 
@@ -46,11 +46,6 @@ Extras:
 <h3 align="center">
 <h2>Tela Projetos</h2>
 <img src="public/projects.jpeg"  />
-</h3>
-
-<h3 align="center">
-<h2>Tela Tecnologias</h2>
-<img src="public/techs.jpeg"  />
 </h3>
 
 ### 💻 Visite

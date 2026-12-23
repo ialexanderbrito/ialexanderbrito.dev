@@ -1,9 +1,8 @@
-import { CraftWorkstation } from '@/components/craft-workstation';
+import { PortfolioShell } from '@/components/portfolio-shell';
 import { siteConfig } from '@/config/site';
-import { Locale } from '@/config/translations';
+import { getServerLocale } from '@/lib/locale';
 import { getPortfolioData } from '@/lib/portfolio-data';
 import type { Metadata } from 'next';
-import { cookies } from 'next/headers';
 
 const thumbnail = {
   url: 'https://ialexanderbrito.dev/about.jpeg',
@@ -49,14 +48,11 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 export default async function AboutPage() {
-  const cookieStore = await cookies();
-  const localeCookie = cookieStore.get('NEXT_LOCALE')?.value as
-    Locale | undefined;
-  const locale: Locale = localeCookie === 'en' ? 'en' : 'pt_BR';
+  const locale = await getServerLocale();
   const data = await getPortfolioData(locale);
 
   return (
-    <CraftWorkstation
+    <PortfolioShell
       initialTab="about"
       projects={data.projects}
       about={data.about}

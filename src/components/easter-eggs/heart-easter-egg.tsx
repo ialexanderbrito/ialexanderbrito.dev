@@ -2,14 +2,17 @@
 
 import { useEffect, useState } from 'react';
 
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 import { toast } from '@/hooks';
+import { getSessionStorageItem } from '@/lib/session-storage';
 import { cn } from '@/lib/utils';
-import { getSessionStorageItem } from '@/utils/getSessionStorageItem';
 import { FavouriteIcon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 
-import { formatEasterEggProgress, recordEasterEggDiscovery } from './progress';
+import {
+  formatEasterEggProgress,
+  recordEasterEggDiscovery,
+} from './easter-egg-progress';
 
 export function HeartEasterEgg() {
   const { locale } = useLanguage();

@@ -3,15 +3,15 @@
 import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 import { ArrowRight01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 
-interface CraftHomeViewProps {
+interface HomeViewProps {
   onNavigateTab: (tab: 'projects' | 'about') => void;
 }
 
-export function CraftHomeView({ onNavigateTab }: CraftHomeViewProps) {
+export function HomeView({ onNavigateTab }: HomeViewProps) {
   const { t } = useLanguage();
 
   return (

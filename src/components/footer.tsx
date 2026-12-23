@@ -2,8 +2,8 @@
 
 import * as React from 'react';
 
-import { HeartEasterEgg } from '@/app/eastereggs';
-import { useLanguage } from '@/context/language';
+import { HeartEasterEgg } from '@/components/easter-eggs';
+import { useLanguage } from '@/context/language-context';
 import Link from 'next/link';
 
 export function Footer() {

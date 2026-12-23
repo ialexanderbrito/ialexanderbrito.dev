@@ -3,10 +3,13 @@
 import { useEffect, useRef, useState } from 'react';
 import Confetti from 'react-confetti';
 
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 import { toast } from '@/hooks';
 
-import { formatEasterEggProgress, recordEasterEggDiscovery } from './progress';
+import {
+  formatEasterEggProgress,
+  recordEasterEggDiscovery,
+} from './easter-egg-progress';
 
 const KONAMI_KEYS = [
   'ArrowUp',

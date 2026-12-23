@@ -1,14 +1,9 @@
 import * as React from 'react';
 
-type PatternProps = {
-  variant?: 'radial' | 'dots' | 'checkered';
-};
-
-export const PatternBackground = ({ variant = 'radial' }: PatternProps) => {
+export function BackgroundPattern() {
   return (
     <div
       aria-hidden="true"
-      data-variant={variant}
       className="pointer-events-none fixed inset-0 -z-50 overflow-hidden"
     >
       {/* Top subtle radial spotlight */}
@@ -21,4 +16,4 @@ export const PatternBackground = ({ variant = 'radial' }: PatternProps) => {
       <div className="absolute inset-0 bg-[radial-gradient(#a1a1aa_1px,transparent_1px)] [background-size:24px_24px] opacity-[0.12] dark:opacity-[0.06] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]" />
     </div>
   );
-};
+}

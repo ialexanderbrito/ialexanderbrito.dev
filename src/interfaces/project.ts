@@ -1,10 +1,5 @@
-export interface ProjectsResponse {
-  projects: Project[];
-}
-
 export interface Project {
   id: string;
-  order?: number;
   name: string;
   description: string;
   urlProject: string;
@@ -22,6 +17,5 @@ export interface Technology {
 }
 
 export interface Thumbnail {
-  id?: string;
   url: string;
 }

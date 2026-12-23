@@ -2,13 +2,13 @@
 
 import * as React from 'react';
 
-import { useLanguage } from '@/context/language';
-import { scrollToTop } from '@/utils/scrollToTop';
+import { useLanguage } from '@/context/language-context';
+import { scrollToTop } from '@/lib/scroll';
 import { ArrowUp01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { AnimatePresence, motion } from 'framer-motion';
 
-export function ButtonTop() {
+export function ScrollToTopButton() {
   const [show, setShow] = React.useState(false);
   const { locale } = useLanguage();
 

@@ -2,12 +2,15 @@
 
 import { useEffect, useRef } from 'react';
 
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 import { toast } from '@/hooks';
-import { useTimeOfDay } from '@/hooks/useTimeOfDay';
-import { getSessionStorageItem } from '@/utils/getSessionStorageItem';
+import { useTimeOfDay } from '@/hooks/use-time-of-day';
+import { getSessionStorageItem } from '@/lib/session-storage';
 
-import { formatEasterEggProgress, recordEasterEggDiscovery } from './progress';
+import {
+  formatEasterEggProgress,
+  recordEasterEggDiscovery,
+} from './easter-egg-progress';
 
 let hasPrintedConsoleBanner = false;
 

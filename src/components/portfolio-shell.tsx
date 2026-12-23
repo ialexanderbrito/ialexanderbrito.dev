@@ -2,31 +2,31 @@
 
 import * as React from 'react';
 
-import { CraftAboutView } from '@/components/craft-about-view';
-import { CraftHomeView } from '@/components/craft-home-view';
-import { CraftProjectsList } from '@/components/craft-projects-list';
+import { AboutView } from '@/components/about-view';
+import { HomeView } from '@/components/home-view';
+import { ProjectsView } from '@/components/projects-view';
 import { About } from '@/interfaces/about';
 import { Experience } from '@/interfaces/experience';
 import { Project } from '@/interfaces/project';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePathname, useRouter } from 'next/navigation';
 
-export type WorkstationTab = 'home' | 'projects' | 'about';
+export type PortfolioTab = 'home' | 'projects' | 'about';
 
-interface CraftWorkstationProps {
-  initialTab?: WorkstationTab;
+interface PortfolioShellProps {
+  initialTab?: PortfolioTab;
   projects: Project[];
   about?: About;
   experiences: Experience[];
 }
 
-export function CraftWorkstation({
+export function PortfolioShell({
   initialTab = 'home',
   projects,
   about,
   experiences,
-}: CraftWorkstationProps) {
-  const [activeTab, setActiveTab] = React.useState<WorkstationTab>(initialTab);
+}: PortfolioShellProps) {
+  const [activeTab, setActiveTab] = React.useState<PortfolioTab>(initialTab);
   const [instantTransition, setInstantTransition] = React.useState(false);
   const pathname = usePathname();
   const router = useRouter();
@@ -49,7 +49,7 @@ export function CraftWorkstation({
 
   // Handle Tab Switch & update URL without full reload
   const handleSelectTab = React.useCallback(
-    (tab: WorkstationTab, { fromKeyboard = false } = {}) => {
+    (tab: PortfolioTab, { fromKeyboard = false } = {}) => {
       setInstantTransition(fromKeyboard);
       setActiveTab(tab);
       const targetPath =
@@ -116,7 +116,7 @@ export function CraftWorkstation({
               animate={{ opacity: 1, y: 0, transition: enterTransition }}
               exit={{ opacity: 0, y: -4, transition: exitTransition }}
             >
-              <CraftHomeView onNavigateTab={(tab) => handleSelectTab(tab)} />
+              <HomeView onNavigateTab={(tab) => handleSelectTab(tab)} />
             </motion.div>
           )}
 
@@ -128,7 +128,7 @@ export function CraftWorkstation({
               animate={{ opacity: 1, y: 0, transition: enterTransition }}
               exit={{ opacity: 0, y: -4, transition: exitTransition }}
             >
-              <CraftProjectsList projects={projects} />
+              <ProjectsView projects={projects} />
             </motion.div>
           )}
 
@@ -140,7 +140,7 @@ export function CraftWorkstation({
               animate={{ opacity: 1, y: 0, transition: enterTransition }}
               exit={{ opacity: 0, y: -4, transition: exitTransition }}
             >
-              <CraftAboutView about={about} experiences={experiences} />
+              <AboutView about={about} experiences={experiences} />
             </motion.div>
           )}
         </AnimatePresence>

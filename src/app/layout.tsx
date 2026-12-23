@@ -1,18 +1,17 @@
-import { EasterEggs } from '@/app/eastereggs';
 import { Analytics } from '@/components/analytics';
-import { ButtonTop } from '@/components/button-top';
+import { BackgroundPattern } from '@/components/background-pattern';
+import { EasterEggs } from '@/components/easter-eggs';
 import { Footer } from '@/components/footer';
 import { JsonLd } from '@/components/json-ld';
 import { Navbar } from '@/components/navbar';
-import { PatternBackground } from '@/components/pattern-bg';
+import { ScrollToTopButton } from '@/components/scroll-to-top-button';
 import { ThemeProvider } from '@/components/theme-provider';
+import { ToasterProvider } from '@/components/toaster-provider';
 import { siteConfig } from '@/config/site';
-import { Locale } from '@/config/translations';
-import { LanguageProvider } from '@/context/language';
-import { ToasterProvider } from '@/context/toaster';
+import { LanguageProvider } from '@/context/language-context';
+import { getServerLocale } from '@/lib/locale';
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
-import { cookies } from 'next/headers';
 import NextTopLoader from 'nextjs-toploader';
 
 import './globals.css';
@@ -109,10 +108,7 @@ export default async function RootLayout({
 }: {
   children: React.ReactNode;
 }) {
-  const cookieStore = await cookies();
-  const localeCookie = cookieStore.get('NEXT_LOCALE')?.value as
-    Locale | undefined;
-  const locale: Locale = localeCookie === 'en' ? 'en' : 'pt_BR';
+  const locale = await getServerLocale();
 
   return (
     <html
@@ -138,7 +134,7 @@ export default async function RootLayout({
         <Analytics />
       </head>
       <body className="bg-background antialiased overflow-x-hidden min-h-[100dvh]">
-        <PatternBackground variant="checkered" />
+        <BackgroundPattern />
         <NextTopLoader
           color="#a1a1aa"
           initialPosition={0.3}
@@ -160,7 +156,7 @@ export default async function RootLayout({
             </div>
             <EasterEggs />
             <ToasterProvider />
-            <ButtonTop />
+            <ScrollToTopButton />
           </LanguageProvider>
         </ThemeProvider>
       </body>

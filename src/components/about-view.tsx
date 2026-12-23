@@ -3,12 +3,12 @@
 import * as React from 'react';
 
 import { formatJobType } from '@/config/translations';
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 import { About } from '@/interfaces/about';
 import { Experience } from '@/interfaces/experience';
 import dayjs from 'dayjs';
 
-interface CraftAboutViewProps {
+interface AboutViewProps {
   about?: About;
   experiences: Experience[];
 }
@@ -91,10 +91,7 @@ function groupExperiencesByCompany(
     });
 }
 
-export function CraftAboutView({
-  about,
-  experiences = [],
-}: CraftAboutViewProps) {
+export function AboutView({ about, experiences = [] }: AboutViewProps) {
   const { locale, t } = useLanguage();
   const isEn = locale === 'en';
 

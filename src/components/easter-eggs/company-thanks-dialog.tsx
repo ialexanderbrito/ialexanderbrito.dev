@@ -19,9 +19,9 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from '@/components/ui/drawer';
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 import { useMediaQuery } from '@/hooks/use-media-query';
-import { getSessionStorageItem } from '@/utils/getSessionStorageItem';
+import { getSessionStorageItem } from '@/lib/session-storage';
 import { Linkedin02Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import Link from 'next/link';

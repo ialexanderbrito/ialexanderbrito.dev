@@ -3,13 +3,13 @@
 import { useCallback, useRef } from 'react';
 
 import { Button } from '@/components/ui/button';
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 import { Moon02Icon, Sun02Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { useTheme } from 'next-themes';
 import { flushSync } from 'react-dom';
 
-export function ModeToggle() {
+export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const { t } = useLanguage();
   const buttonRef = useRef<HTMLButtonElement>(null);

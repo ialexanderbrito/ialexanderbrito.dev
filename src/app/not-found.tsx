@@ -3,13 +3,13 @@
 import * as React from 'react';
 
 import { Button } from '@/components/ui/button';
-import { useLanguage } from '@/context/language';
+import { useLanguage } from '@/context/language-context';
 import { ArrowLeft01Icon, ArrowRight01Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 
-export default function Custom404() {
+export default function NotFound() {
   const { t } = useLanguage();
 
   return (
