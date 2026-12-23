@@ -1,5 +1,6 @@
 'use client';
 
+import { MotionConfig } from 'framer-motion';
 import { ThemeProvider as NextThemesProvider } from 'next-themes';
 
 if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
@@ -18,5 +19,9 @@ if (typeof window !== 'undefined' && process.env.NODE_ENV === 'development') {
 }
 
 export function ThemeProvider({ children, ...props }: any) {
-  return <NextThemesProvider {...props}>{children}</NextThemesProvider>;
+  return (
+    <NextThemesProvider {...props}>
+      <MotionConfig reducedMotion="user">{children}</MotionConfig>
+    </NextThemesProvider>
+  );
 }

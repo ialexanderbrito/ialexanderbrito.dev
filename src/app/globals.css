@@ -43,10 +43,8 @@
   --ease-spring: cubic-bezier(0.175, 0.885, 0.32, 1.275);
 
   --animate-accordion-down: accordion-down 0.2s cubic-bezier(0.23, 1, 0.32, 1);
-  --animate-accordion-up: accordion-up 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  --animate-accordion-up: accordion-up 0.15s cubic-bezier(0.23, 1, 0.32, 1);
   --animate-ping-static: ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
-  --animate-animated-cloud: cloud 60s linear infinite;
-  --animate-shine: shine 5s linear infinite;
 
   /* Variáveis para a barra de rolagem */
   --scrollbar-size: 8px;
@@ -75,30 +73,6 @@
     100% {
       transform: scale(2);
       opacity: 0;
-    }
-  }
-  @keyframes cloud {
-    0% {
-      transform: translate(-100%, -100%);
-    }
-    100% {
-      transform: translate(100%, 100%);
-    }
-  }
-  @keyframes plane {
-    0% {
-      transform: translateY(1000px);
-    }
-    100% {
-      transform: translateY(-100px);
-    }
-  }
-  @keyframes shine {
-    0% {
-      background-position: 100%;
-    }
-    100% {
-      background-position: -100%;
     }
   }
 }
@@ -154,7 +128,7 @@
   ::-webkit-scrollbar-thumb {
     background-color: var(--scrollbar-thumb);
     border-radius: calc(var(--radius) / 2);
-    transition: all 0.3s ease;
+    transition: background-color 150ms ease;
   }
 
   ::-webkit-scrollbar-thumb:hover {
@@ -224,56 +198,6 @@
       @apply bg-background text-foreground;
     }
   }
-
-@keyframes plane {
-  0% {
-    transform: translateY(1000px);
-  }
-  100% {
-    transform: translateY(-100px);
-  }
-}
-
-.animated-plane {
-  rotate: -40deg;
-  animation: plane 40s linear infinite;
-}
-
-@keyframes shine {
-  0% {
-    background-position: 100%;
-  }
-  100% {
-    background-position: -100%;
-  }
-}
-
-.animate-shine {
-  animation: shine 5s linear infinite;
-  background-size: 200% 100%;
-  background-image: linear-gradient(120deg, rgba(255, 255, 255, 0) 40%, rgba(255, 255, 255, 0.8) 50%, rgba(255, 255, 255, 0) 60%);
-  background-clip: text;
-  -webkit-background-clip: text;
-}
-
-.shiny-text.disabled {
-  animation: none;
-}
-
-@keyframes fade-in {
-  0% {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-fade-in {
-  animation: fade-in 0.8s ease-out forwards;
-}
 
 /* View Transition for Theme Toggle */
 ::view-transition-old(root),

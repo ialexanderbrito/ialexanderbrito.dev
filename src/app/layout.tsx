@@ -147,6 +147,12 @@ export default async function RootLayout({
         />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <LanguageProvider initialLocale={locale}>
+            <a
+              href="#main-content"
+              className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-[100] focus:px-3.5 focus:py-2 focus:rounded-full focus:bg-foreground focus:text-background focus:text-xs focus:font-medium focus:shadow-lg focus:outline-hidden"
+            >
+              {locale === 'en' ? 'Skip to content' : 'Pular para o conteúdo'}
+            </a>
             <div className="min-h-[100dvh] flex flex-col justify-between">
               <Navbar />
               <div className="flex-1 flex flex-col">{children}</div>
