@@ -34,22 +34,26 @@ export function CompanyThanksDialog() {
   const isDesktop = useMediaQuery('(min-width: 640px)');
 
   const query = useSearchParams();
-  const companyName = query.get('company_name');
+  const rawCompanyName = query.get('company_name');
+  const companyName = rawCompanyName ? rawCompanyName.trim().slice(0, 60) : '';
+  const storageKey = companyName
+    ? `@ialexanderbrito:companyDialogOpen:${companyName.toLowerCase()}`
+    : '';
 
   useEffect(() => {
     setHasDomLoaded(true);
-    const isAlreadyOpen = Boolean(
-      getSessionStorageItem('@ialexanderbrito:companyDialogOpen'),
-    );
-    if (companyName && !isAlreadyOpen) {
+    if (!companyName || !storageKey) return;
+
+    const isAlreadyOpen = Boolean(getSessionStorageItem(storageKey));
+    if (!isAlreadyOpen) {
       setOpen(true);
     }
-  }, [companyName]);
+  }, [companyName, storageKey]);
 
   function handleOpenChange(isOpen: boolean) {
     setOpen(isOpen);
-    if (!isOpen) {
-      sessionStorage.setItem('@ialexanderbrito:companyDialogOpen', 'true');
+    if (!isOpen && storageKey) {
+      sessionStorage.setItem(storageKey, 'true');
     }
   }
 
@@ -58,7 +62,7 @@ export function CompanyThanksDialog() {
   const isEn = locale === 'en';
 
   const content = (
-    <div className="space-y-3 pt-2 text-sm text-muted-foreground leading-relaxed font-normal">
+    <div className="space-y-3 pt-2 text-sm text-muted-foreground leading-relaxed font-normal text-pretty">
       {isEn ? (
         <>
           <p>
