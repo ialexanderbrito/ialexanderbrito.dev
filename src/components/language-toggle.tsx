@@ -16,9 +16,9 @@ export function LanguageToggle() {
       size="sm"
       aria-label={t.nav.toggleLang}
       title={t.nav.toggleLang}
-      className="relative rounded-full h-8 w-8 sm:h-8.5 sm:w-8.5 p-0 flex items-center justify-center border border-border/40 hover:border-border/70 hover:bg-accent/40 dark:hover:bg-white/10 transition-colors cursor-pointer select-none shrink-0 touch-manipulation after:absolute after:-inset-1.5 after:content-['']"
+      className="relative rounded-full h-7 w-7 sm:h-8 sm:w-8 p-0 flex items-center justify-center text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] dark:hover:bg-white/[0.08] transition-[color,background-color,transform] duration-150 cursor-pointer select-none shrink-0 touch-manipulation after:absolute after:-inset-1 after:content-['']"
     >
-      <span className="text-xs font-semibold text-foreground tracking-tight font-sans">
+      <span className="text-[11px] font-medium tracking-tight font-sans">
         {locale === 'en' ? 'EN' : 'PT'}
       </span>
       <span className="sr-only">{t.nav.toggleLang}</span>

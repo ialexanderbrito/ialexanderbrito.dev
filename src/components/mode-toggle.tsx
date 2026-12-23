@@ -3,6 +3,7 @@
 import { useCallback, useRef } from 'react';
 
 import { Button } from '@/components/ui/button';
+import { useLanguage } from '@/context/language';
 import { Moon02Icon, Sun02Icon } from '@hugeicons/core-free-icons';
 import { HugeiconsIcon } from '@hugeicons/react';
 import { useTheme } from 'next-themes';
@@ -10,6 +11,7 @@ import { flushSync } from 'react-dom';
 
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const { t } = useLanguage();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   const toggleTheme = useCallback(async () => {
@@ -50,7 +52,7 @@ export function ModeToggle() {
       },
       {
         duration: 400,
-        easing: 'ease-in-out',
+        easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
         pseudoElement: '::view-transition-new(root)',
       },
     );
@@ -59,24 +61,27 @@ export function ModeToggle() {
   return (
     <Button
       ref={buttonRef}
+      type="button"
       onClick={toggleTheme}
       variant="ghost"
       size="icon"
-      className="relative rounded-full h-8 w-8 sm:h-8.5 sm:w-8.5 hover:bg-accent/40 dark:hover:bg-white/10 transition-colors border border-border/40 hover:border-border/70 cursor-pointer shrink-0 touch-manipulation after:absolute after:-inset-1.5 after:content-['']"
+      aria-label={t.nav.toggleTheme}
+      title={t.nav.toggleTheme}
+      className="relative rounded-full h-7 w-7 sm:h-8 sm:w-8 text-muted-foreground hover:text-foreground hover:bg-foreground/[0.06] dark:hover:bg-white/[0.08] transition-[color,background-color,transform] duration-150 cursor-pointer shrink-0 touch-manipulation after:absolute after:-inset-1 after:content-['']"
     >
       <HugeiconsIcon
         icon={Sun02Icon}
         size={16}
         strokeWidth={1.5}
-        className="rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 text-muted-foreground hover:text-foreground"
+        className="rotate-0 scale-100 opacity-100 transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] dark:-rotate-45 dark:scale-90 dark:opacity-0 text-muted-foreground hover:text-foreground"
       />
       <HugeiconsIcon
         icon={Moon02Icon}
         size={16}
         strokeWidth={1.5}
-        className="absolute rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100 text-muted-foreground hover:text-foreground"
+        className="absolute rotate-45 scale-90 opacity-0 transition-[transform,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] dark:rotate-0 dark:scale-100 dark:opacity-100 text-muted-foreground hover:text-foreground"
       />
-      <span className="sr-only">Alternar tema</span>
+      <span className="sr-only">{t.nav.toggleTheme}</span>
     </Button>
   );
 }
