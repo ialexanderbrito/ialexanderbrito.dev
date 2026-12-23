@@ -23,3 +23,13 @@ Antes de responder ou executar qualquer tarefa visual, de UI, telas, componentes
 3. **Matriz de Estados Completa:** Nenhuma tela é entregue apenas no "happy path". O `craft-states` cataloga estados vazios (empty), carregando (loading), erro (error), parcial, interação, etc.
 4. **Auto-revisão obrigatória (`craft-critique`):** Antes de apresentar qualquer tela ao usuário, o agente deve rodar a checagem crítica e corrigir problemas de hierarquia, contraste, espaçamento e estabilidade.
 5. **Decisões registradas:** Qualquer decisão tomada em uma sessão de design é adicionada ao *Decisions log* em `DESIGN.md`.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
